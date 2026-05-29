@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Am Not a Killer Vol. 1 | Case Desk Submission</title>
+
+  <style>
+    :root {
+      --bg: #f7efe8;
+      --card: #ffffff;
+      --card-soft: #fff8f1;
+      --text: #241a16;
+      --muted: #6f5b50;
+      --accent: #d63b2f;      /* red */
+      --accent-2: #f1b233;    /* orange-yellow */
+      --link: #c85a14;
+      --line: #eddccb;
+      --shadow: rgba(17, 35, 28, 0.08);
+      --success-bg: #fff7ed;
+      --success-border: #f0d4a4;
+      --success-text: #8a4f00;
+      --warn-bg: #fffaf4;
+      --warn-border: #ead9c1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top, rgba(241, 178, 51, 0.16), transparent 36%),
+        linear-gradient(180deg, #fff8f1 0%, var(--bg) 100%);
+      color: #111111;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    body { overflow-x: hidden; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 16px 14px 28px;
+    }
+
+    .wrap {
+      width: min(980px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      margin: 6px 0 10px;
+      line-height: 0.9;
+      font-size: clamp(3rem, 7vw, 4.9rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111111;
+    }
+
+    .title .block { display: block; }
+    .title .accent { color: var(--accent); }
+
+    .subtitle {
+      margin: 8px auto 12px;
+      max-width: 620px;
+      text-transform: lowercase;
+      letter-spacing: 0.18em;
+      font-size: clamp(0.74rem, 1.9vw, 0.98rem);
+      font-weight: 700;
+      color: #5a4637;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    .byline {
+      margin: 0 0 18px;
+      font-size: clamp(1.02rem, 2.2vw, 1.35rem);
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    /* NAV */
+    .nav,
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 10px;
+      width: min(410px, 100%);
+      margin: 0 auto;
+    }
+
+    .nav { margin-top: 12px; margin-bottom: 14px; }
+    .hero-actions { margin-bottom: 10px; }
+
+    .ticket {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      min-height: 30px;
+      padding: 6px 12px 16px;
+      text-decoration: none;
+      color: #111;
+      background: linear-gradient(180deg, #fff8ef 0%, #f7e6c4 100%);
+      border: 1px solid #ead2a3;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 #d9be88, 0 6px 14px rgba(0, 0, 0, 0.05);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .ticket::before,
+    .ticket::after {
+      content: "····················";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8px;
+      letter-spacing: 1px;
+      color: #b17841;
+      white-space: nowrap;
+      line-height: 1;
+      pointer-events: none;
+      width: max-content;
+      text-align: center;
+    }
+
+    .ticket::before { top: 2px; }
+    .ticket::after { bottom: 2px; }
+    .ticket:hover { transform: translateY(-1px); }
+
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(17,17,17,0.06);
+      border-radius: 16px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.04), 0 12px 25px var(--shadow);
+      padding: 18px 16px;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #171717;
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-2), transparent);
+      margin: 0 0 14px;
+    }
+
+    .intro {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #3b2f25;
+    }
+
+    .intro a,
+    .form-note a,
+    .case-desk a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .notice {
+      display: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      line-height: 1.7;
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    .notice.show { display: block; }
+
+    .case-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr 1.1fr;
+      align-items: start;
+    }
+
+    .case-hero {
+      background: linear-gradient(180deg, #fffdf8 0%, #fff4df 100%);
+      border: 1px solid #ead9c1;
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 100%;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .case-kicker {
+      margin: 0 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #8a5b28;
+    }
+
+    .case-name {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #111;
+    }
+
+    .case-sub {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(17,17,17,0.07);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #7a5b3c;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #171717;
+    }
+
+    .solution-panel {
+      background: #fff;
+      border: 1px solid rgba(17,17,17,0.06);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #4a3d34;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #d9c7ab;
+      border-radius: 10px;
+      background: #fffaf4;
+      padding: 10px 12px;
+      font: inherit;
+      color: #171717;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #d9a54a;
+      box-shadow: 0 0 0 3px rgba(241, 178, 51, 0.22);
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #5e4c40;
+    }
+
+    .submit-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .submit-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--accent), #a92c24);
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .submit-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+
+    .form-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #5f4e42;
+    }
+
+    .case-desk {
+      background: linear-gradient(180deg, #fffaf1 0%, #fff3dc 100%);
+      border: 1px solid #ead9c1;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .case-desk h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a5b28;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .case-desk p {
+      margin: 0;
+      line-height: 1.8;
+      color: #3d4b43;
+      font-size: 13px;
+    }
+
+    .footer-callout {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, var(--accent), #a92c24);
+      color: #fff;
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+      font-size: 14px;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .footer-callout:hover { transform: translateY(-1px); }
+
+    @media (max-width: 820px) {
+      .case-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(100%, 560px); }
+      .title { font-size: clamp(2.5rem, 10vw, 3.7rem); }
+      .subtitle { letter-spacing: 0.14em; }
+      .case-name { font-size: clamp(1.45rem, 7vw, 1.9rem); }
+      .case-sub,
+      .intro,
+      .case-desk p,
+      .stat-value,
+      .notice {
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+      .card-title { font-size: 17px; }
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 12px 10px 22px; }
+      .nav { width: min(100%, 420px); }
+      .ticket {
+        padding: 6px 10px 14px;
+        font-size: 9px;
+        min-width: 58px;
+      }
+      .title { font-size: clamp(2.3rem, 10.8vw, 3.8rem); }
+      .card, .case-hero, .solution-panel { padding: 14px; }
+      .stats { grid-template-columns: 1fr; }
+      .submit-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .submit-row {
+        gap: 8px;
+      }
+      .footer-callout {
+        font-size: 13px;
+        line-height: 1.45;
+        padding: 12px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="wrap">
+      <section class="hero" aria-label="Case Desk header">
+        <h1 class="title">
+          <span class="block">I AM NOT</span>
+          <span class="block">A <span class="accent">KILLER</span></span>
+        </h1>
+        <p class="subtitle">case desk submission</p>
+        <p class="byline">Vol. 1: 23,300 Suspects</p>
+      </section>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="ticket" href="index.html">Home</a>
+        <a class="ticket" href="vol1.html">Book</a>
+        <a class="ticket" href="vol1_clues.html">Clues</a>
+        <a class="ticket" href="vol1_tips.html">Tips</a>
+        <a class="ticket" href="vol1_faq.html">FAQs</a>
+        <a class="ticket" href="vol1_correction.html">Corrections</a>
+        <a class="ticket" href="solution_vol1.html">Submit Solution</a>
+      </nav>
+
+      <div class="content">
+        <section class="card" aria-label="Solution page overview">
+          <h2 class="card-title">Submit Your Final Suspect</h2>
+          <div class="rule"></div>
+
+          <div id="notice" class="notice">
+Your tip has been received.
+The Case Desk will review your suspect and send your result by email.
+Check your inbox. If you do not see it, check spam or promotions.
+          </div>
+
+          <p class="intro">
+            Think you solved the case? Submit your final suspect to the Case Desk.
+            Your form will be emailed to us, and the reader will receive an automatic feedback email.
+          </p>
+
+          <div class="case-grid">
+            <div class="case-hero">
+              <p class="case-kicker">Active case</p>
+              <h3 class="case-name">I Am Not a Killer Vol. 1: 23,300 Suspects</h3>
+              <p class="case-sub">
+                Enter your final suspect, page, line, and position exactly as shown in the ledger.
+                The page will check the answer against the sealed evidence file.
+              </p>
+
+              <div class="stats" aria-label="Case details">
+                <div class="stat">
+                  <span class="stat-label">Case ID</span>
+                  <span class="stat-value">IRIS23300</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Case Title</span>
+                  <span class="stat-value">I Am Not a Killer Vol. 1: 23,300 Suspects</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Reminder</span>
+                  <span class="stat-value">Use the original printed ledger for clue logic.</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Result</span>
+                  <span class="stat-value">Sent by email after submission.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="solution-panel">
+              <form
+                id="solutionForm"
+                class="form-grid"
+                action="https://formsubmit.co/alvanesiaka@gmail.com"
+                method="POST"
+              >
+                <input type="hidden" name="_captcha" value="true" />
+                <input type="hidden" name="_next" id="nextField" value="https://yourwebsite.com/vol1-solution.html?submitted=1" />
+                <input type="hidden" name="_subject" id="subjectField" value="New tip received" />
+                <input type="hidden" name="_replyto" id="replyToField" value="" />
+                <input type="hidden" name="_autoresponse" id="autoresponseField" value="" />
+                <input type="hidden" name="result" id="resultField" value="" />
+
+                <div class="field">
+                  <label for="readerName">Reader Name</label>
+                  <input id="readerName" type="text" name="readerName" placeholder="Enter your name" required />
+                </div>
+
+                <div class="field">
+                  <label for="email">Email Address</label>
+                  <input id="email" type="email" name="email" placeholder="you@example.com" required />
+                </div>
+
+                <div class="field">
+                  <label for="suspect">Suspect First Name</label>
+                  <input id="suspect" type="text" name="suspect" placeholder="Enter the suspect's first name" required />
+                </div>
+
+                <div class="field">
+                  <label for="page">Ledger Page Number</label>
+                  <input id="page" type="number" name="page" placeholder="Page number" required />
+                </div>
+
+                <div class="field">
+                  <label for="line">Line Number</label>
+                  <input id="line" type="number" name="line" placeholder="Line number" required />
+                </div>
+
+                <div class="field">
+                  <label for="position">Position Number</label>
+                  <input id="position" type="number" name="position" placeholder="Position number" required />
+                </div>
+
+                <div class="field">
+                  <label for="caseTitle">Case Title</label>
+                  <input
+                    id="caseTitle"
+                    type="text"
+                    name="caseTitle"
+                    value="I Am Not a Killer Vol. 1: 23,300 Suspects"
+                    readonly
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="caseId">Case ID</label>
+                  <input id="caseId" type="text" name="caseId" value="IRIS23300" readonly />
+                  <p class="hint">This case is already selected for you.</p>
+                </div>
+
+                <div class="submit-row">
+                  <button class="submit-btn" type="submit">Submit My Final Suspect</button>
+                  <p class="form-note">reCAPTCHA appears after you click submit.</p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Submission details">
+          <h2 class="card-title">How This Case Desk Works</h2>
+          <div class="rule"></div>
+          <div class="case-desk">
+            <h3>What to enter</h3>
+            <p>
+              Reader Name, Email Address, Suspect First Name, Ledger Page Number, Line Number,
+              and Position Number.
+            </p>
+          </div>
+        </section>
+
+        <a class="footer-callout" href="index.html">Eliminate the innocent • Solve the mystery • Clear the accused.</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('solutionForm');
+    const notice = document.getElementById('notice');
+    const autoresponseField = document.getElementById('autoresponseField');
+    const subjectField = document.getElementById('subjectField');
+    const resultField = document.getElementById('resultField');
+    const replyToField = document.getElementById('replyToField');
+    const nextField = document.getElementById('nextField');
+
+    const expected = {
+      suspect: 'SILAS',
+      page: '84',
+      line: '13',
+      position: '6'
+    };
+
+    function normalizeText(value) {
+      return String(value ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
+    }
+
+    function normalizeNumber(value) {
+      const text = String(value ?? '').trim();
+      return text === '' ? '' : String(Number(text));
+    }
+
+    function isCorrectAnswer(data) {
+      return (
+        normalizeText(data.suspect) === normalizeText(expected.suspect) &&
+        normalizeNumber(data.page) === normalizeNumber(expected.page) &&
+        normalizeNumber(data.line) === normalizeNumber(expected.line) &&
+        normalizeNumber(data.position) === normalizeNumber(expected.position)
+      );
+    }
+
+    function buildCorrectReply(page, line, position) {
+      return [
+        'Congratulations, Investigator.',
+        'Your final suspect matches the sealed evidence file.',
+        'Case: I Am Not a Killer Vol. 1: 23,300 Suspects',
+        'Suspect: Silas',
+        `Ledger Page: ${page}`,
+        `Line: ${line}`,
+        `Position: ${position}`,
+        'You solved the case.',
+        'Iris did not do it.',
+        'The truth was hidden in the ledger all along.'
+      ].join('\n');
+    }
+
+    function buildWrongReply() {
+      return [
+        'Your submitted suspect does not match the sealed evidence file.',
+        'Do not guess again yet.',
+        'Return to the ledger and check:',
+        'The suspect’s spelling',
+        'The page number',
+        'The line number',
+        'The position number',
+        'Every clue in order',
+        'The killer is still hiding in plain sight.',
+        '',
+        'Hint: Start again with the clues that eliminate full pages before checking name features.'
+      ].join('\n');
+    }
+
+    function setThankYouVisibility() {
+      const params = new URLSearchParams(window.location.search);
+      const submitted = params.get('submitted');
+      if (submitted === '1') {
+        notice.classList.add('show');
+      }
+    }
+
+    setThankYouVisibility();
+
+    form.addEventListener('submit', function () {
+      const readerName = document.getElementById('readerName').value.trim();
+      const userEmail = document.getElementById('email').value.trim();
+      const suspect = document.getElementById('suspect').value;
+      const page = document.getElementById('page').value;
+      const line = document.getElementById('line').value;
+      const position = document.getElementById('position').value;
+
+      const payload = { readerName, userEmail, suspect, page, line, position };
+      const correct = isCorrectAnswer(payload);
+
+      replyToField.value = userEmail;
+      resultField.value = correct ? 'RIGHT ANSWER' : 'WRONG ANSWER';
+      subjectField.value = correct
+        ? 'Case Solved: You Found the Killer'
+        : 'Tip Rejected: The Killer Is Still Hiding';
+
+      autoresponseField.value = correct
+        ? buildCorrectReply(page, line, position)
+        : buildWrongReply();
+
+      nextField.value = window.location.origin + window.location.pathname + '?submitted=1';
+    });
+  </script>
+</body>
+</html>

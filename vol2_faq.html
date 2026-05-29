@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Am Not a Killer | FAQs</title>
+ 
+  <style>
+    :root {
+      --bg: #f7efe8;
+      --card: #ffffff;
+      --card-soft: #fff8f1;
+      --text: #241a16;
+      --muted: #6f5b50;
+      --accent: #d63b2f;     /* red */
+      --accent-2: #f1b233;   /* orange-yellow */
+      --link: #c85a14;
+      --shadow: rgba(17, 35, 28, 0.08);
+      --line: #eddccb;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top, rgba(241, 178, 51, 0.16), transparent 36%),
+        linear-gradient(180deg, #fff8f1 0%, var(--bg) 100%);
+      color: #111111;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 16px 14px 28px;
+    }
+
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      margin: 6px 0 10px;
+      line-height: 0.9;
+      font-size: clamp(3rem, 7vw, 4.9rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111111;
+    }
+
+    .title .block {
+      display: block;
+    }
+
+    .title .accent {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 8px auto 20px;
+      max-width: 620px;
+      text-transform: lowercase;
+      letter-spacing: 0.18em;
+      font-size: clamp(0.74rem, 1.9vw, 0.98rem);
+      font-weight: 700;
+      color: #5a4637;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    .byline {
+      margin: 0 0 18px;
+      font-size: clamp(1.02rem, 2.2vw, 1.35rem);
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    /* NAV TICKETS */
+    .nav,
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 10px;
+      width: min(410px, 100%);
+      margin: 0 auto;
+    }
+
+    .nav { margin-top: 12px; margin-bottom: 14px; }
+    .hero-actions { margin-bottom: 10px; }
+
+    .ticket {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      min-height: 30px;
+      padding: 6px 12px 16px;
+      text-decoration: none;
+      color: #111;
+      background: linear-gradient(180deg, #fff8ef 0%, #f7e6c4 100%);
+      border: 1px solid #ead2a3;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 #d9be88, 0 6px 14px rgba(0, 0, 0, 0.05);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .ticket::before,
+    .ticket::after {
+      content: "····················";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8px;
+      letter-spacing: 1px;
+      color: #b17841;
+      white-space: nowrap;
+      line-height: 1;
+      pointer-events: none;
+      width: max-content;
+      text-align: center;
+    }
+
+    .ticket::before { top: 2px; }
+    .ticket::after { bottom: 2px; }
+    .ticket:hover { transform: translateY(-1px); }
+
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #171717;
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-2), transparent);
+      margin: 0 0 14px;
+    }
+
+    .body-copy {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #3b2f25;
+      margin: 0 0 14px;
+    }
+
+    .body-copy a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .body-copy a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .faq-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.08);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(17, 35, 28, 0.05);
+    }
+
+    .faq-question {
+      margin: 0 0 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #171717;
+    }
+
+    .faq-answer {
+      margin: 0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #5b4638;
+    }
+
+    .faq-answer a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-callout {
+      display: block;
+      width: 100%;
+      margin: 20px 0 0;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, var(--accent), #a92c24);
+      color: #fff;
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+      font-size: 14px;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .footer-callout:hover {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100%, 560px);
+      }
+
+      .title {
+        font-size: clamp(2.5rem, 10vw, 3.7rem);
+      }
+
+      .subtitle {
+        letter-spacing: 0.14em;
+        margin-bottom: 16px;
+      }
+
+      .section-title {
+        font-size: 17px;
+      }
+
+      .faq-card {
+        padding: 14px;
+      }
+
+      .faq-answer,
+      .body-copy {
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 12px 10px 22px;
+      }
+
+      .nav {
+        width: min(100%, 420px);
+      }
+
+      .ticket {
+        padding: 6px 10px 14px;
+        font-size: 9px;
+        min-width: 58px;
+      }
+
+      .title {
+        font-size: clamp(2.3rem, 10.8vw, 3.8rem);
+      }
+
+      .faq-card {
+        margin-bottom: 12px;
+      }
+
+      .footer-callout {
+        font-size: 13px;
+        line-height: 1.45;
+        padding: 12px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="wrap">
+      <section class="hero" aria-label="I Am Not a Killer FAQ page header">
+        <h1 class="title">
+          <span class="block">I AM NOT</span>
+          <span class="block">A <span class="accent">KILLER</span></span>
+        </h1>
+
+        <p class="subtitle">frequently asked questions</p>
+        <p class="byline">Case Desk reference guide</p>
+      </section>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="ticket" href="index.html">Home</a>
+        <a class="ticket" href="vol2.html">Book</a>
+        <a class="ticket" href="vol2_clues.html">Clues</a>
+        <a class="ticket" href="vol2_tips.html">Tips</a>
+        <a class="ticket" href="vol2_faq.html">FAQs</a>
+        <a class="ticket" href="vol2_correction.html">Corrections</a>
+        <a class="ticket" href="solution_vol2.html">Submit Solution</a>
+      </nav>
+
+      <section class="section" aria-label="FAQ content">
+        <h2 class="section-title">Vol. 2 FAQs</h2>
+        <div class="rule"></div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">Does the book include the solution?</h3>
+          <p class="faq-answer">
+            No. The solution is not printed in the book. Submit your final suspect through the online Case Desk.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">Why do I need to enter my email?</h3>
+          <p class="faq-answer">
+            Your email is used to send your case result and, if you choose, future case updates.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">Are repeated names the same suspect?</h3>
+          <p class="faq-answer">
+            No. Every printed name entry is a separate suspect record.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">Does spelling matter?</h3>
+          <p class="faq-answer">
+            Yes. Enter the suspect’s name exactly as printed.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">Does Y count as a vowel?</h3>
+          <p class="faq-answer">
+            No. Unless a clue says otherwise, only A, E, I, O, and U count.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">Can I solve it with family or friends?</h3>
+          <p class="faq-answer">
+            Yes. These books are designed for solo solving, couples, families, and competitive mystery nights.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-question">What if I find an error?</h3>
+          <p class="faq-answer">
+            Use the <a href="vol2_correction.html">Corrections</a> page or the contact form.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Contact</h2>
+        <div class="rule"></div>
+        <p class="body-copy">
+          Need help with a case? Reach out at
+          <a href="mailto:support@iamnotakiller.com">support@iamnotakiller.com</a>.
+        </p>
+      </section>
+
+      <a class="footer-callout" href="solution_vol2.html">
+        Eliminate the innocent • Solve the mystery • Clear the accused.
+      </a>
+    </div>
+  </main>
+</body>
+</html>
